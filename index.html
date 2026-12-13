@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sugar &amp; Crumb Bakery</title>
+
+  <!-- Bootstrap CSS (grid, buttons, navbar) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Our own styles -->
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========== 1. NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand d-flex align-items-center gap-2" href="#home">
+        <img src="logo.svg" alt="Sugar and Crumb logo"> Sugar &amp; Crumb
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menuLinks">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <button class="btn btn-rose" data-bs-toggle="offcanvas" data-bs-target="#cart">
+              Cart <span class="badge bg-light text-dark" id="cartCount">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 2. HERO (first screen) ========== -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <h1>Fresh cakes, pastries &amp; breads, baked every morning</h1>
+          <p class="lead">Made with real butter and fresh cream. Treats start at just ₹40.</p>
+          <a href="#menu" class="btn btn-rose">Order now</a>
+        </div>
+        <div class="col-md-5 mt-4 mt-md-0">
+          <div class="hero-gallery">
+            <img src="images/chocolate-truffle-cake.jpg" alt="Chocolate Truffle Cake" class="hero-photo hero-photo-main">
+            <img src="images/butter-croissant.jpg" alt="Flaky Butter Croissant" class="hero-photo">
+            <img src="images/fruit-tart.jpg" alt="Fresh Fruit Tart" class="hero-photo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== 3. MENU (products are added by script.js) ========== -->
+  <section class="py-5" id="menu">
+    <div class="container">
+      <h2 class="text-center mb-4">Our Menu</h2>
+
+      <!-- category buttons + search box -->
+      <div class="text-center mb-3">
+        <button class="filter-btn active" data-cat="All"     onclick="setCategory('All')">All</button>
+        <button class="filter-btn"        data-cat="Cakes"   onclick="setCategory('Cakes')">Cakes</button>
+        <button class="filter-btn"        data-cat="Pastries" onclick="setCategory('Pastries')">Pastries</button>
+        <button class="filter-btn"        data-cat="Breads"  onclick="setCategory('Breads')">Breads</button>
+        <button class="filter-btn"        data-cat="Cookies" onclick="setCategory('Cookies')">Cookies</button>
+      </div>
+      <div class="mx-auto mb-4" style="max-width:400px">
+        <input id="search" class="form-control" placeholder="Search for a cake, pastry..." oninput="showProducts()">
+      </div>
+
+      <div class="row g-3" id="products"></div>
+    </div>
+  </section>
+
+  <!-- ========== 4. ABOUT / OWNER ========== -->
+  <section class="about py-5" id="about">
+    <div class="container text-center">
+      <h2>Meet the Owner</h2>
+      <div class="avatar mx-auto my-3">PG</div>
+      <h3>Prikshit Goel</h3>
+      <p class="mx-auto" style="max-width:600px">
+        Sugar &amp; Crumb is owned and run by Prikshit Goel. Everything is baked fresh in our own kitchen,
+        in small batches, with real butter and fresh cream.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 5. FOOTER / CONTACT ========== -->
+  <footer id="contact" class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3>Sugar &amp; Crumb</h3>
+          <p>Owner: Prikshit Goel</p>
+        </div>
+        <div class="col-md-4">
+          <h3>Visit us</h3>
+          <p>📍 Near YPS, Patiala, Punjab<br>
+             📞 <a href="tel:+917657912569">+91 76579 12569</a><br>
+             🕗 Open daily, 8 am to 10 pm</p>
+        </div>
+        <div class="col-md-4">
+          <h3>We accept</h3>
+          <p>UPI, Google Pay, PhonePe, Paytm, Cards, Net banking, Wallets, Cash on delivery</p>
+        </div>
+      </div>
+      <p class="text-center small mb-0 mt-3">© 2026 Sugar &amp; Crumb Bakery</p>
+    </div>
+  </footer>
+
+  <!-- ========== 6. CART (slides in from the right) ========== -->
+  <div class="offcanvas offcanvas-end" id="cart" tabindex="-1">
+    <div class="offcanvas-header">
+      <h4 class="offcanvas-title">Your Cart</h4>
+      <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartItems"></div>
+
+      <hr>
+      <p class="d-flex justify-content-between mb-1">Subtotal <b id="subtotal">₹0</b></p>
+      <p class="d-flex justify-content-between mb-1">Delivery <b id="delivery">₹0</b></p>
+      <p class="d-flex justify-content-between fs-5">Total <b id="total">₹0</b></p>
+
+      <input id="custName"  class="form-control mb-2" placeholder="Your name">
+      <input id="custPhone" class="form-control mb-2" placeholder="Phone number">
+      <textarea id="custAddress" class="form-control mb-2" rows="2" placeholder="Delivery address"></textarea>
+
+      <label for="payment" class="fw-bold">Payment method</label>
+      <select id="payment" class="form-select mb-3">
+        <option>UPI (Google Pay / PhonePe / Paytm)</option>
+        <option>Credit / Debit card</option>
+        <option>Net banking</option>
+        <option>Wallet</option>
+        <option>Cash on delivery</option>
+        <option>Pay at store</option>
+      </select>
+
+      <button class="btn btn-rose w-100" onclick="placeOrder()">Place order</button>
+      <div id="orderMessage" class="mt-3"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JavaScript (needed for navbar menu and cart drawer) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Our own script -->
+  <script src="script.js"></script>
+</body>
+</html>
